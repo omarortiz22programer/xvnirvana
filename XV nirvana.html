@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XV Años de Nirvana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #1a0aff;
+    --azul-oscuro: #0d0080;
+    --azul-noche: #05003a;
+    --blanco: #ffffff;
+    --acento: #5346ff;
+    --gris: #a0a0b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--azul-noche);
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 90% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 55%, rgba(255,255,255,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: var(--acento);
+    color: var(--azul-noche);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 16vw, 5.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    margin-bottom: 0.75rem;
+  }
+
+  .header h1 span { color: var(--acento); }
+
+  .header p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .upload-card {
+    background: var(--azul);
+    border-radius: 24px;
+    padding: 2rem 1.5rem;
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.7s 0.15s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .upload-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .upload-card::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .drop-zone {
+    border: 2px dashed rgba(255,255,255,0.35);
+    border-radius: 16px;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .drop-zone:hover, .drop-zone.dragover {
+    border-color: var(--acento);
+    background: rgba(200,255,0,0.05);
+  }
+
+  .drop-icon {
+    width: 60px; height: 60px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    transition: transform 0.2s ease;
+  }
+
+  .drop-zone:hover .drop-icon { transform: translateY(-3px); }
+
+  .drop-icon svg { width: 28px; height: 28px; stroke: var(--blanco); }
+
+  .drop-zone h3 { font-size: 16px; font-weight: 500; margin-bottom: 0.4rem; }
+  .drop-zone p  { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 1.25rem; }
+  .drop-zone .formats { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  input[type="file"] { display: none; }
+
+  .btn-select {
+    display: inline-block;
+    background: var(--blanco);
+    color: var(--azul);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin-bottom: 0.75rem;
+  }
+
+  .btn-select:hover { background: var(--acento); color: var(--azul-noche); transform: scale(1.02); }
+
+  .preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .preview-item {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .preview-item img, .preview-item video { width: 100%; height: 100%; object-fit: cover; }
+
+  .preview-item .remove-btn {
+    position: absolute;
+    top: 4px; right: 4px;
+    width: 22px; height: 22px;
+    background: rgba(0,0,0,0.65);
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-badge {
+    position: absolute;
+    bottom: 5px; left: 5px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .name-input-wrap {
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.7s 0.25s ease both;
+  }
+
+  .name-input-wrap label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 0.6rem;
+  }
+
+  .name-input-wrap input {
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .name-input-wrap input:focus { border-color: var(--acento); }
+  .name-input-wrap input::placeholder { color: rgba(255,255,255,0.3); }
+
+  .btn-upload {
+    width: 100%;
+    background: var(--acento);
+    color: var(--azul-noche);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 16px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    animation: fadeUp 0.7s 0.35s ease both;
+  }
+
+  .btn-upload:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,255,0,0.3); }
+  .btn-upload:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-upload svg { width: 20px; height: 20px; }
+
+  /* Barra de progreso por archivo */
+  .progress-wrap { margin-top: 1rem; display: none; animation: fadeUp 0.3s ease both; }
+  .progress-wrap.visible { display: block; }
+  .progress-bar-bg { background: rgba(255,255,255,0.12); border-radius: 100px; height: 6px; overflow: hidden; margin-bottom: 0.5rem; }
+  .progress-bar-fill { height: 100%; background: var(--acento); border-radius: 100px; width: 0%; transition: width 0.4s ease; }
+  .progress-text { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; }
+
+  /* Aviso límite de tamaño */
+  .size-warning {
+    background: rgba(255,200,0,0.12);
+    border: 1px solid rgba(255,200,0,0.3);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #ffe080;
+    margin-top: 1rem;
+    display: none;
+    position: relative;
+    z-index: 1;
+  }
+  .size-warning.visible { display: block; }
+
+  .status-msg {
+    display: none;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    margin-top: 1rem;
+    text-align: center;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .status-msg.success { display: block; background: rgba(100,220,120,0.15); color: #7dffaa; border: 1px solid rgba(100,220,120,0.3); }
+  .status-msg.error   { display: block; background: rgba(255,100,100,0.15); color: #ff9f9f; border: 1px solid rgba(255,100,100,0.3); }
+
+  .footer { text-align: center; margin-top: 2.5rem; font-size: 12px; color: rgba(255,255,255,0.2); animation: fadeUp 0.7s 0.45s ease both; }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp   { from { opacity: 0; transform: translateY(20px);  } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <div class="header-badge">✦ Comparte el momento ✦</div>
+    <h1>XV Años<br>de <span>Nirvana</span></h1>
+    <p>Este día es muy especial para nosotros. Sube todas las fotos y videos que tomes aquí.</p>
+  </header>
+
+  <div class="upload-card">
+    <div class="drop-zone" id="dropZone">
+      <div class="drop-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 16 12 12 8 16"/>
+          <line x1="12" y1="12" x2="12" y2="21"/>
+          <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+        </svg>
+      </div>
+      <h3>Sube tus fotos y videos</h3>
+      <p>Arrastra archivos aquí o toca el botón</p>
+      <button class="btn-select" onclick="document.getElementById('fileInput').click()">
+        Elegir archivos
+      </button>
+      <input type="file" id="fileInput" multiple accept="image/*,video/*">
+      <div class="formats">JPG · PNG · MP4 · MOV · HEIC</div>
+    </div>
+
+    <div class="size-warning" id="sizeWarning">
+      ⚠️ Algunos archivos superan 45 MB y serán omitidos. Google Apps Script tiene ese límite. Para videos grandes, súbelos directamente a Drive.
+    </div>
+
+    <div class="preview-grid" id="previewGrid"></div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-text" id="progressText">Subiendo...</p>
+    </div>
+  </div>
+
+  <div class="name-input-wrap">
+    <label for="nameInput">¿Quién eres?</label>
+    <input type="text" id="nameInput" placeholder="Tu nombre (opcional)">
+  </div>
+
+  <button class="btn-upload" id="uploadBtn" disabled onclick="uploadFiles()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="17 8 12 3 7 8"/>
+      <line x1="12" y1="3" x2="12" y2="15"/>
+    </svg>
+    Subir al álbum
+  </button>
+
+  <div class="status-msg" id="statusMsg"></div>
+
+  <footer class="footer">Con amor para Nirvana ✦ 2026</footer>
+</div>
+
+<script>
+  // ─── PEGA AQUÍ LA URL DE TU APPS SCRIPT ─────────────────────
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyJbk6vPQJVlDr0gwlq4wMMWrf_CdSeEW2v-3usUeWDWkdGnqQrB-S2K8IBQgRx_qwW/exec';
+  // ─────────────────────────────────────────────────────────────
+
+  const MAX_SIZE_MB = 45; // límite de Apps Script
+
+  let selectedFiles = [];
+
+  const fileInput    = document.getElementById('fileInput');
+  const dropZone     = document.getElementById('dropZone');
+  const previewGrid  = document.getElementById('previewGrid');
+  const uploadBtn    = document.getElementById('uploadBtn');
+  const statusMsg    = document.getElementById('statusMsg');
+  const progressWrap = document.getElementById('progressWrap');
+  const progressFill = document.getElementById('progressFill');
+  const progressText = document.getElementById('progressText');
+  const sizeWarning  = document.getElementById('sizeWarning');
+
+  fileInput.addEventListener('change', e => addFiles(e.target.files));
+
+  dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    addFiles(e.dataTransfer.files);
+  });
+
+  function addFiles(fileList) {
+    let hasBig = false;
+    Array.from(fileList).forEach(file => {
+      if (file.size > MAX_SIZE_MB * 1024 * 1024) { hasBig = true; return; }
+      if (!selectedFiles.find(f => f.name === file.name && f.size === file.size)) {
+        selectedFiles.push(file);
+        renderPreview(file, selectedFiles.length - 1);
+      }
+    });
+    sizeWarning.classList.toggle('visible', hasBig);
+    uploadBtn.disabled = selectedFiles.length === 0;
+  }
+
+  function renderPreview(file, index) {
+    const item = document.createElement('div');
+    item.className = 'preview-item';
+    item.id = 'preview-' + index;
+
+    if (file.type.startsWith('video/')) {
+      const vid = document.createElement('video');
+      vid.src = URL.createObjectURL(file);
+      vid.muted = true;
+      item.appendChild(vid);
+      const badge = document.createElement('div');
+      badge.className = 'video-badge';
+      badge.textContent = 'VIDEO';
+      item.appendChild(badge);
+    } else {
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(file);
+      item.appendChild(img);
+    }
+
+    const rm = document.createElement('button');
+    rm.className = 'remove-btn';
+    rm.innerHTML = '✕';
+    rm.onclick = () => removeFile(index);
+    item.appendChild(rm);
+    previewGrid.appendChild(item);
+  }
+
+  function removeFile(index) {
+    selectedFiles.splice(index, 1);
+    previewGrid.innerHTML = '';
+    selectedFiles.forEach((f, i) => renderPreview(f, i));
+    uploadBtn.disabled = selectedFiles.length === 0;
+  }
+
+  // Convierte un File a base64
+  function toBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload  = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadFiles() {
+    if (selectedFiles.length === 0) return;
+
+    const nombre = (document.getElementById('nameInput').value.trim() || 'Invitado');
+
+    uploadBtn.disabled = true;
+    statusMsg.className = 'status-msg';
+    progressWrap.classList.add('visible');
+    progressFill.style.width = '0%';
+
+    let uploaded = 0;
+    let errors   = 0;
+
+    for (const file of selectedFiles) {
+      progressText.textContent = `Subiendo ${uploaded + errors + 1} de ${selectedFiles.length}... (puede tardar un momento)`;
+
+      try {
+        const fileData = await toBase64(file);
+
+        const payload = JSON.stringify({
+          nombre,
+          fileName: file.name,
+          mimeType: file.type,
+          fileData
+        });
+
+        // Apps Script no soporta CORS con fetch normal — usamos no-cors
+        // La respuesta llega vacía pero el archivo SÍ se sube
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: payload
+        });
+
+        uploaded++;
+      } catch {
+        errors++;
+      }
+
+      const pct = Math.round(((uploaded + errors) / selectedFiles.length) * 100);
+      progressFill.style.width = pct + '%';
+    }
+
+    progressWrap.classList.remove('visible');
+
+    if (errors === 0) {
+      statusMsg.className = 'status-msg success';
+      statusMsg.textContent = `🎉 ¡${uploaded} archivo${uploaded > 1 ? 's subidos' : ' subido'} al álbum! Gracias ${nombre} 💙`;
+      selectedFiles = [];
+      previewGrid.innerHTML = '';
+      fileInput.value = '';
+      uploadBtn.disabled = true;
+    } else {
+      statusMsg.className = 'status-msg error';
+      statusMsg.textContent = `Se subieron ${uploaded} archivos, pero ${errors} fallaron. Intenta de nuevo.`;
+      uploadBtn.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
